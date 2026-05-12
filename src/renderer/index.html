@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:;" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Storm Launcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/global.css" />
+</head>
+<body>
+  <!-- Titlebar personalizada -->
+  <div id="titlebar">
+    <div id="titlebar-drag">
+      <span class="titlebar-icon">⛏</span>
+      <span class="titlebar-title">Storm Launcher</span>
+    </div>
+    <div id="titlebar-controls">
+      <button id="btn-minimize" title="Minimizar">─</button>
+      <button id="btn-maximize" title="Maximizar">□</button>
+      <button id="btn-close" title="Cerrar">✕</button>
+    </div>
+  </div>
+
+  <!-- Layout principal -->
+  <div id="app">
+    <!-- Sidebar de navegación -->
+    <nav id="sidebar">
+      <div class="nav-logo">
+        <span class="logo-icon">⛈</span>
+      </div>
+      <div class="nav-items">
+        <button class="nav-btn active" data-page="home" title="Inicio">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Inicio</span>
+        </button>
+        <button class="nav-btn" data-page="profiles" title="Perfiles">
+          <span class="nav-icon">📁</span>
+          <span class="nav-label">Perfiles</span>
+        </button>
+        <button class="nav-btn" data-page="mods" title="Mods">
+          <span class="nav-icon">🔧</span>
+          <span class="nav-label">Mods</span>
+        </button>
+        <button class="nav-btn" data-page="accounts" title="Cuentas">
+          <span class="nav-icon">👤</span>
+          <span class="nav-label">Cuentas</span>
+        </button>
+        <button class="nav-btn" data-page="settings" title="Ajustes">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-label">Ajustes</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main id="content">
+      <div id="page-home" class="page active"></div>
+      <div id="page-profiles" class="page"></div>
+      <div id="page-mods" class="page"></div>
+      <div id="page-accounts" class="page"></div>
+      <div id="page-settings" class="page"></div>
+    </main>
+  </div>
+
+  <!-- Toast de notificaciones -->
+  <div id="toast-container"></div>
+
+  <!-- Modal genérico -->
+  <div id="modal-overlay" class="hidden">
+    <div id="modal-box">
+      <div id="modal-header">
+        <span id="modal-title"></span>
+        <button id="modal-close">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Console de logs del juego -->
+  <div id="game-console" class="hidden">
+    <div class="console-header">
+      <span>Consola del juego</span>
+      <button id="console-close">✕</button>
+    </div>
+    <div id="console-output"></div>
+  </div>
+
+  <script src="pages/app.js"></script>
+</body>
+</html>

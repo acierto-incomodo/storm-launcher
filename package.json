@@ -1,0 +1,69 @@
+{
+  "name": "storm-launcher",
+  "version": "1.0.0",
+  "description": "Storm Minecraft Launcher - Built with @xmcl/* libraries",
+  "main": "src/main/index.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "build:linux": "electron-builder --linux",
+    "build:mac": "electron-builder --mac"
+  },
+  "dependencies": {
+    "@xmcl/core": "^2.15.1",
+    "@xmcl/installer": "^6.1.2",
+    "@xmcl/user": "^4.3.0",
+    "@xmcl/mod-parser": "^3.4.2",
+    "@xmcl/curseforge": "^2.2.0",
+    "@xmcl/modrinth": "^2.5.0",
+    "@xmcl/file-transfer": "^2.0.3",
+    "@xmcl/game-data": "^1.2.6",
+    "@xmcl/gamesetting": "^3.0.3",
+    "electron-store": "^11.0.2",
+    "electron-updater": "^6.8.3",
+    "uuid": "^14.0.0"
+  },
+  "devDependencies": {
+    "electron": "^42.0.1",
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "com.stormgamesstudios.launcher",
+    "productName": "Storm Launcher",
+    "copyright": "Copyright © 2025 StormGamesStudios",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": ["nsis"],
+      "icon": "assets/icon.ico"
+    },
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "icon": "assets/icon.png",
+      "category": "Game"
+    },
+    "mac": {
+      "target": ["dmg"],
+      "icon": "assets/icon.icns"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "acierto-incomodo",
+      "repo": "storm-launcher"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
+  }
+}
